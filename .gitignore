@@ -1,0 +1,25 @@
+# Simulation & EDA build/log/waveform artifacts
+build/
+xsim.dir/
+xsim.covdb/
+.Xil/
+.slang/
+*.cache/
+*.jou
+*.log
+*.pb
+*.wdb
+*.vcd
+*.fsdb
+*.wlf
+*.str
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editor swap files
+*~
+.*.swp
+.DS_Store

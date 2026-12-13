@@ -1,0 +1,71 @@
+=================================================
+ Pipelined Digital FIR Filter Simulation (XSim)
+=================================================
+
+[1/3] Compiling...
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/hareeshwar/practice/system_verilog/Micro_Projects/FIR_Filter/rtl/top.sv" into library work
+INFO: [VRFC 10-311] analyzing module fir_filter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/hareeshwar/practice/system_verilog/Micro_Projects/FIR_Filter/tb/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+
+[2/3] Elaborating...
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/hareeshwar/AMDDesignTools/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab tb_top -s sim -debug typical 
+Multi-threading is on. Using 22 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.$unit_top_sv_2431056135
+Compiling package std.std
+Compiling module work.fir_if_default
+Compiling module work.fir_filter
+Compiling module work.tb_top
+Built simulation snapshot sim
+
+[3/3] Running Simulation...
+
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Oct 29 01:17:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[TC #01 PASS] In =  11751 | Exp =     -998835 | Act =     -998835
+[TC #02 PASS] In =  16709 | Exp =    -5826890 | Act =    -5826890
+[TC #03 PASS] In =  11672 | Exp =    11367340 | Act =    11367340
+[TC #04 PASS] In =   3248 | Exp =   104863251 | Act =   104863251
+[TC #05 PASS] In = -21104 | Exp =   220174320 | Act =   220174320
+[TC #06 PASS] In =   5786 | Exp =   231735751 | Act =   231735751
+[TC #07 PASS] In =    643 | Exp =    91827615 | Act =    91827615
+[TC #08 PASS] In =  -5246 | Exp =  -105559491 | Act =  -105559491
+[TC #09 PASS] In = -14161 | Exp =  -104696083 | Act =  -104696083
+[TC #10 PASS] In =  -3962 | Exp =     7099589 | Act =     7099589
+
+==============================
+FINAL VERIFICATION REPORT
+TOTAL    = 100
+PASS     = 100
+FAIL     = 0
+==============================
+$finish called at time : 1086 ns : File "/home/hareeshwar/practice/system_verilog/Micro_Projects/FIR_Filter/tb/tb_top.sv" Line 333
+exit
+INFO: xsimkernel Simulation Memory Usage: 293852 KB (Peak: 338312 KB), Simulation CPU Usage: 1270 ms
+INFO: [Common 17-206] Exiting xsim at Thu Oct 29 01:17:33 2026...
+
+=================================================
+       Simulation Finished Successfully
+=================================================

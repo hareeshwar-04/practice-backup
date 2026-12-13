@@ -1,0 +1,71 @@
+=================================================
+ 64-Bit TEA Encryption Core Simulation (XSim)
+=================================================
+
+[1/3] Compiling...
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/hareeshwar/practice/system_verilog/Micro_Projects/TEA_Encryption/rtl/top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tea_encryption_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/hareeshwar/practice/system_verilog/Micro_Projects/TEA_Encryption/tb/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+
+[2/3] Elaborating...
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/hareeshwar/AMDDesignTools/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab tb_top -s sim -debug typical 
+Multi-threading is on. Using 22 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.$unit_top_sv_2431056135
+Compiling package std.std
+Compiling module work.tea_if_default
+Compiling module work.tea_encryption_core
+Compiling module work.tb_top
+Built simulation snapshot sim
+
+[3/3] Running Simulation...
+
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Oct 29 01:26:01 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[TC #01 PASS] Plain = 0xf7dc9295c399474d | Exp = 0x7e12dab3ef8771ad | Act = 0x7e12dab3ef8771ad
+[TC #02 PASS] Plain = 0xf89919de34a020b6 | Exp = 0xa3a011c4982f1a66 | Act = 0xa3a011c4982f1a66
+[TC #03 PASS] Plain = 0x0abc353bdc3a55c6 | Exp = 0x7b55269ff8b9395e | Act = 0x7b55269ff8b9395e
+[TC #04 PASS] Plain = 0xc218b5a72c3dbb14 | Exp = 0xe5d7c4725ec08659 | Act = 0xe5d7c4725ec08659
+[TC #05 PASS] Plain = 0xfcfbc0878d45a382 | Exp = 0x74e23986079d2d2f | Act = 0x74e23986079d2d2f
+[TC #06 PASS] Plain = 0xdc537366f1c975aa | Exp = 0x842379e6ff8ab94f | Act = 0x842379e6ff8ab94f
+[TC #07 PASS] Plain = 0x88c319c4a9522328 | Exp = 0xeb388740cf530a63 | Act = 0xeb388740cf530a63
+[TC #08 PASS] Plain = 0xd57caf21e9da4e4c | Exp = 0xa1fb55816cd0e983 | Act = 0xa1fb55816cd0e983
+[TC #09 PASS] Plain = 0x3590e9003f64f99e | Exp = 0x857d417da6a6a5b3 | Act = 0x857d417da6a6a5b3
+[TC #10 PASS] Plain = 0xf423aad1de87dc49 | Exp = 0x71ec0396e85b95a4 | Act = 0x71ec0396e85b95a4
+
+==============================
+FINAL VERIFICATION REPORT
+TOTAL    = 100
+PASS     = 100
+FAIL     = 0
+==============================
+$finish called at time : 35036 ns : File "/home/hareeshwar/practice/system_verilog/Micro_Projects/TEA_Encryption/tb/tb_top.sv" Line 341
+exit
+INFO: xsimkernel Simulation Memory Usage: 289744 KB (Peak: 338304 KB), Simulation CPU Usage: 1310 ms
+INFO: [Common 17-206] Exiting xsim at Thu Oct 29 01:26:05 2026...
+
+=================================================
+       Simulation Finished Successfully
+=================================================

@@ -1,0 +1,49 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Oct 11 21:57:59 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/router_sim/xsim_script.tcl
+# xsim {router_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[TC #01 PASS] Type=BAD_PKT  | Header_Dest=Port_1 | Payload=0x35 | Action=DROPPED (drop_err=1, valid_out=0000)
+[TC #02 PASS] Type=NORMAL   | Dest=Port_3 | In=0xe2 | QueueExp=0xe2 | PortOut=0xe2 | valid_out=1000 | prio=0
+[TC #03 PASS] Type=NORMAL   | Dest=Port_0 | In=0x1b | QueueExp=0x1b | PortOut=0x1b | valid_out=0001 | prio=0
+[TC #04 PASS] Type=PRIORITY | Dest=Port_0 | In=0x9a | QueueExp=0x9a | PortOut=0x9a | valid_out=0001 | prio=1
+[TC #05 PASS] Type=BAD_PKT  | Header_Dest=Port_0 | Payload=0x72 | Action=DROPPED (drop_err=1, valid_out=0000)
+[TC #06 PASS] Type=NORMAL   | Dest=Port_3 | In=0xcc | QueueExp=0xcc | PortOut=0xcc | valid_out=1000 | prio=0
+[TC #07 PASS] Type=NORMAL   | Dest=Port_3 | In=0x62 | QueueExp=0x62 | PortOut=0x62 | valid_out=1000 | prio=0
+[TC #08 PASS] Type=NORMAL   | Dest=Port_0 | In=0x68 | QueueExp=0x68 | PortOut=0x68 | valid_out=0001 | prio=0
+[TC #09 PASS] Type=NORMAL   | Dest=Port_0 | In=0x4b | QueueExp=0x4b | PortOut=0x4b | valid_out=0001 | prio=0
+[TC #10 PASS] Type=NORMAL   | Dest=Port_0 | In=0x95 | QueueExp=0x95 | PortOut=0x95 | valid_out=0001 | prio=0
+[TC #11 PASS] Type=NORMAL   | Dest=Port_1 | In=0x22 | QueueExp=0x22 | PortOut=0x22 | valid_out=0010 | prio=0
+[TC #12 PASS] Type=PRIORITY | Dest=Port_0 | In=0x85 | QueueExp=0x85 | PortOut=0x85 | valid_out=0001 | prio=1
+
+==================================================================
+ 1x4 PACKET ROUTER - VERIFICATION & TRAFFIC DISTRIBUTION SUMMARY
+==================================================================
+ Packet Class Breakdown :
+   Normal Packets       : 63
+   Priority Packets     : 27
+   Bad Packets (Dropped): 10
+------------------------------------------------------------------
+ Destination Port Traffic Distribution (Target: Port_0 = 60%) :
+   Port 0 (Addr 2'b00)  : 55 packets (55%)
+   Port 1 (Addr 2'b01)  : 17 packets (17%)
+   Port 2 (Addr 2'b10)  : 17 packets (17%)
+   Port 3 (Addr 2'b11)  : 11 packets (11%)
+------------------------------------------------------------------
+ 4-Queue Leftover Check : Q0=0, Q1=0, Q2=0, Q3=0
+ TOTAL PACKETS          : 100
+ PASS                   : 100
+ FAIL                   : 0
+==================================================================
+$finish called at time : 1026 ns : File "/home/hareeshwar/practice/system_verilog/Micro_Projects/Chanukya_Packet_Router/tb/tb_top.sv" Line 486
+exit
+INFO: xsimkernel Simulation Memory Usage: 289756 KB (Peak: 338316 KB), Simulation CPU Usage: 1300 ms
+INFO: [Common 17-206] Exiting xsim at Sun Oct 11 21:58:05 2026...

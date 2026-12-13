@@ -1,0 +1,20 @@
+# SystemVerilog Practice
+
+Directory Structure
+
+01_Core_SystemVerilog
+02_Object_Oriented_Programming
+03_Randomization_Constraints
+04_Synchronization
+05_Interfaces
+06_Assertions_SVA
+07_Functional_Coverage
+08_Verification_Projects
+09_Resume_Level_Projects
+
+Each topic contains
+
+src/
+build/
+README.md
+run.sh

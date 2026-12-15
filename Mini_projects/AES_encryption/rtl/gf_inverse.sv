@@ -19,7 +19,7 @@ logic active;
 logic [3:0] counter;
 logic start;
 
-assign in_ready = ~active;
+assign in_ready = ~active && out_ready;
 assign start = in_valid & in_ready ;
 assign out_inv = acc_reg;
 
@@ -43,7 +43,7 @@ always_ff @(posedge clk) begin
         a_reg <= a; //load a into a_reg which acts as the input for the multiplier
         counter <= 3'd0; //count until 7 sqaures
         acc_reg <= 8'd1; //initialisation of acc to 1
-
+        out_valid <= 0;
     end
     else if(active) begin
 
@@ -52,6 +52,7 @@ always_ff @(posedge clk) begin
        if (counter == 6) begin
            
             active <= 0;
+            out_valid <= 1;
 
        end
 

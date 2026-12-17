@@ -34,6 +34,7 @@ always_ff @(posedge clk) begin
         active <=1'd0;
         counter <= 3'd0;
         a_reg <= 0;
+         out_valid <= 0;
 
     end
 
@@ -60,10 +61,12 @@ always_ff @(posedge clk) begin
             
             a_reg <= current_power_wire ; //updates with a^128 after 7 cycles
             counter <= counter + 1;
+            out_valid <= 0;
 
        end
     end
     
+    else 
 end
 
 endmodule

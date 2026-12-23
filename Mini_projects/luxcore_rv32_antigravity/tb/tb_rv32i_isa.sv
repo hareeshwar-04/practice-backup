@@ -128,6 +128,7 @@ module tb_rv32i_isa;
     basys3_io #(.CLK_HZ(25_000_000), .BAUD_RATE(115_200), .DEBOUNCE_CYCLES(4)) u_io (
         .clk(clk), .rst(rst), .io_re(uart_re), .io_we(uart_we), .io_addr(uart_addr),
         .io_wdata(uart_wdata), .io_rdata(uart_rdata), .vblank(1'b0),
+        .fb_dbl_en(), .fb_swap_req(), .fb_swap_pending(1'b0),
         .sw(16'hA55A), .btnU(1'b1), .btnD(1'b0), .btnL(1'b1), .btnR(1'b0), .btnC(1'b1),
         .led(io_led), .seg(io_seg), .dp(io_dp), .an(io_an),
         .RsRx(uart_wire), .RsTx(uart_wire)

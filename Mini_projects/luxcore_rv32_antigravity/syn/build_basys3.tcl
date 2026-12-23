@@ -12,13 +12,30 @@ file copy -force "$root_dir/rtl/inv_d2_lut.mem" "$out_dir/inv_d2_lut.mem"
 file copy -force "$root_dir/rtl/font8x8.mem"    "$out_dir/font8x8.mem"
 cd $out_dir
 
+# Ordered RTL list: package first, leaf modules before hierarchical wrappers
 read_verilog -sv [list \
-    "$root_dir/rtl/luxcore_pkg.sv" \
-    "$root_dir/rtl/ray_engine.sv" \
-    "$root_dir/rtl/rv32i_core.sv" \
-    "$root_dir/rtl/vga_subsystem.sv" \
-    "$root_dir/rtl/basys3_io.sv" \
-    "$root_dir/rtl/luxcore_top.sv" \
+    "$root_dir/rtl/pkg/luxcore_pkg.sv" \
+    "$root_dir/rtl/ray/ray_grid_mem.sv" \
+    "$root_dir/rtl/ray/dda_stepper.sv" \
+    "$root_dir/rtl/ray/atten_calc.sv" \
+    "$root_dir/rtl/ray/ray_engine.sv" \
+    "$root_dir/rtl/core/rv32i_imm_gen.sv" \
+    "$root_dir/rtl/core/rv32i_regfile.sv" \
+    "$root_dir/rtl/core/rv32i_alu.sv" \
+    "$root_dir/rtl/core/rv32i_lsu_align.sv" \
+    "$root_dir/rtl/core/rv32i_core.sv" \
+    "$root_dir/rtl/vga/vga_timing.sv" \
+    "$root_dir/rtl/vga/vga_fb_mem.sv" \
+    "$root_dir/rtl/vga/vga_hud_overlay.sv" \
+    "$root_dir/rtl/vga/vga_subsystem.sv" \
+    "$root_dir/rtl/io/btn_debounce.sv" \
+    "$root_dir/rtl/io/seg7_driver.sv" \
+    "$root_dir/rtl/io/uart_tx.sv" \
+    "$root_dir/rtl/io/uart_rx.sv" \
+    "$root_dir/rtl/io/basys3_io.sv" \
+    "$root_dir/rtl/top/clk_rst_gen.sv" \
+    "$root_dir/rtl/top/luxcore_mem_bus.sv" \
+    "$root_dir/rtl/top/luxcore_top.sv" \
 ]
 
 read_xdc "$root_dir/constraints/basys3.xdc"

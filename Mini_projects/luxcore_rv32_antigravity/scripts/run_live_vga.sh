@@ -21,12 +21,28 @@ if [ ! -x "$BUILD_DIR/obj_dir/Vluxcore_top" ] || [ "${1:-}" = "--rebuild" ]; the
     -O3 --x-assign fast --x-initial fast --noassert \
     -CFLAGS "-O3 -std=c++17 -I$VIEWER_DIR $(pkg-config --cflags sdl2)" \
     -LDFLAGS "$(pkg-config --libs sdl2)" \
-    "$ROOT/rtl/luxcore_pkg.sv" \
-    "$ROOT/rtl/ray_engine.sv" \
-    "$ROOT/rtl/rv32i_core.sv" \
-    "$ROOT/rtl/vga_subsystem.sv" \
-    "$ROOT/rtl/basys3_io.sv" \
-    "$ROOT/rtl/luxcore_top.sv" \
+    "$ROOT/rtl/pkg/luxcore_pkg.sv" \
+    "$ROOT/rtl/ray/ray_grid_mem.sv" \
+    "$ROOT/rtl/ray/dda_stepper.sv" \
+    "$ROOT/rtl/ray/atten_calc.sv" \
+    "$ROOT/rtl/ray/ray_engine.sv" \
+    "$ROOT/rtl/core/rv32i_imm_gen.sv" \
+    "$ROOT/rtl/core/rv32i_regfile.sv" \
+    "$ROOT/rtl/core/rv32i_alu.sv" \
+    "$ROOT/rtl/core/rv32i_lsu_align.sv" \
+    "$ROOT/rtl/core/rv32i_core.sv" \
+    "$ROOT/rtl/vga/vga_timing.sv" \
+    "$ROOT/rtl/vga/vga_fb_mem.sv" \
+    "$ROOT/rtl/vga/vga_hud_overlay.sv" \
+    "$ROOT/rtl/vga/vga_subsystem.sv" \
+    "$ROOT/rtl/io/btn_debounce.sv" \
+    "$ROOT/rtl/io/seg7_driver.sv" \
+    "$ROOT/rtl/io/uart_tx.sv" \
+    "$ROOT/rtl/io/uart_rx.sv" \
+    "$ROOT/rtl/io/basys3_io.sv" \
+    "$ROOT/rtl/top/clk_rst_gen.sv" \
+    "$ROOT/rtl/top/luxcore_mem_bus.sv" \
+    "$ROOT/rtl/top/luxcore_top.sv" \
     "$VIEWER_DIR/vga_monitor.cpp" \
     "$ROOT/tb/verilator_main.cpp"
 fi

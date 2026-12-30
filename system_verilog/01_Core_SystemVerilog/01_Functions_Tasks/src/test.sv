@@ -1,20 +1,7 @@
-module test;
-mailbox mbx;
-bit clk = 0;
-always #5 clk = ~clk;
-int a;
+module m1;
+int md_array[3][2] ;
+ md_array [0] = '{0,1};
 initial begin
-    mbx = new();
-    @(posedge clk);
-    $display("%0t before mailbox put",$time);
-    mbx.put(10);
-    $display("%0t after mailbox put and before get",$time);
-    mbx.get(a);
-    $display("%0t after mailbox get",$time);
-    @(posedge clk);
-    $display("%0t after psoedge",$time);
+   
 
-    $finish;
 end
-
-endmodule
